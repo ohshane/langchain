@@ -1,0 +1,23 @@
+services:
+  neo4j:
+    image: neo4j:5
+    environment:
+      NEO4J_AUTH: ${NEO4J_USERNAME}/${NEO4J_PASSWORD}
+      NEO4J_PLUGINS: '["apoc","genai"]'
+      NEO4J_dbms_security_procedures_allowlist: "apoc.*,gds.*,genai.*"
+      NEO4J_dbms_security_procedures_unrestricted: "jwt.security.*,apoc.*,genai.*"
+      NEO4J_apoc_export_file_enabled: "true"
+      NEO4J_apoc_import_file_enabled: "true"
+      NEO4J_server_directories_import: "/var/lib/neo4j/import"
+      NEO4J_initial_dbms_default__database: ${NEO4J_DATABASE}
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+      - neo4j_import:/var/lib/neo4j/import
+volumes:
+  neo4j_data:
+  neo4j_logs:
+  neo4j_import:
